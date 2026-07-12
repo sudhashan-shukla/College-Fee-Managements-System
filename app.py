@@ -73,4 +73,5 @@ app = create_app()
 
 # Local development
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()
+app=app
