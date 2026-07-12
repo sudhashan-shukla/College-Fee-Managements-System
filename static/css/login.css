@@ -1,0 +1,71 @@
+/* login.css - Full-page login with gradient background */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+    padding: 20px;
+}
+.login-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px 35px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+.login-card .logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.login-card .logo i {
+    font-size: 48px;
+    color: #0d6efd;
+    background: #e7f1ff;
+    padding: 15px;
+    border-radius: 50%;
+}
+.login-card h4 {
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 5px;
+}
+.login-card p.text-muted {
+    text-align: center;
+    font-size: 14px;
+}
+.login-card .form-control {
+    border-radius: 10px;
+    padding: 12px 15px;
+    border: 1px solid #e2e8f0;
+    transition: 0.2s;
+}
+.login-card .form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.15);
+}
+.login-card .btn-primary {
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 600;
+    width: 100%;
+}
+.login-card .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(13,110,253,0.3);
+}
+.login-card .extra-links {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+.login-card .extra-links a {
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: 500;
+}
+.login-card .extra-links a:hover {
+    text-decoration: underline;
+}

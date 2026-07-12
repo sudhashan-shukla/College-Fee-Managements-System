@@ -1,0 +1,42 @@
+{% extends "layouts/student_base.html" %}
+
+{% block student_content %}
+<h2>Fee Details</h2>
+<div class="table-responsive">
+    <table class="table table-striped datatable">
+        <thead>
+            <tr>
+                <th>Semester</th>
+                <th>Total</th>
+                <th>Paid</th>
+                <th>Balance</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fee in fees %}
+            <tr>
+                <td>{{ fee.semester.name }}</td>
+                <td>₹{{ fee.total_amount }}</td>
+                <td>₹{{ fee.paid_amount }}</td>
+                <td>₹{{ fee.balance }}</td>
+                <td>{{ fee.due_date.strftime('%Y-%m-%d') }}</td>
+                <td>
+                    <span class="badge bg-{{ 'danger' if fee.status=='unpaid' else 'warning' if fee.status=='partial' else 'success' }}">
+                        {{ fee.status|title }}
+                    </span>
+                </td>
+                <td>
+                    {% if fee.balance > 0 %}
+                    <a href="{{ url_for('fee.pay_fee', fee_id=fee.id) }}" class="btn btn-sm btn-success">Pay</a>
+                    {% endif %}
+                    <a href="{{ url_for('fee.view_fee', id=fee.id) }}" class="btn btn-sm btn-info">View</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

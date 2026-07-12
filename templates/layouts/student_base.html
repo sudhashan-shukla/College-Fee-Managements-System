@@ -1,0 +1,81 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar (desktop) -->
+        <nav class="col-md-3 col-lg-2 d-md-block sidebar bg-dark p-0" id="studentSidebar">
+            <div class="position-sticky pt-3">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link text-white {% if request.endpoint == 'student.dashboard' %}active bg-primary{% endif %}" href="{{ url_for('student.dashboard') }}">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white {% if request.endpoint == 'student.profile' %}active bg-primary{% endif %}" href="{{ url_for('student.profile') }}">
+                            <i class="fas fa-user"></i> Profile
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white {% if request.endpoint == 'student.fee_details' %}active bg-primary{% endif %}" href="{{ url_for('student.fee_details') }}">
+                            <i class="fas fa-money-bill-wave"></i> Fee Details
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white {% if request.endpoint == 'student.payment_history' %}active bg-primary{% endif %}" href="{{ url_for('student.payment_history') }}">
+                            <i class="fas fa-history"></i> Payment History
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white {% if request.endpoint == 'student.scholarship' %}active bg-primary{% endif %}" href="{{ url_for('student.scholarship') }}">
+                            <i class="fas fa-award"></i> Scholarships
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white {% if request.endpoint == 'student.notifications' %}active bg-primary{% endif %}" href="{{ url_for('student.notifications') }}">
+                            <i class="fas fa-bell"></i> Notifications
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ url_for('auth.logout') }}">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Toggle for mobile -->
+        <div class="d-md-none p-2">
+            <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#studentOffcanvas">
+                <i class="fas fa-bars"></i> Menu
+            </button>
+        </div>
+
+        <!-- Offcanvas mobile -->
+        <div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="studentOffcanvas">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title">Menu</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+            </div>
+            <div class="offcanvas-body">
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('student.dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('student.profile') }}"><i class="fas fa-user"></i> Profile</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('student.fee_details') }}"><i class="fas fa-money-bill-wave"></i> Fee Details</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('student.payment_history') }}"><i class="fas fa-history"></i> Payment History</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('student.scholarship') }}"><i class="fas fa-award"></i> Scholarships</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('student.notifications') }}"><i class="fas fa-bell"></i> Notifications</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('auth.logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            {% block student_content %}{% endblock %}
+        </main>
+    </div>
+</div>
+{% endblock %}

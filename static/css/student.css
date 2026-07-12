@@ -1,0 +1,41 @@
+/* student.css - Styles specific to student views */
+.student-sidebar {
+    background: linear-gradient(180deg, #1a2332, #0f1620);
+    min-height: 100vh;
+}
+.student-sidebar .nav-link {
+    color: #cbd5e1;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin: 4px 0;
+}
+.student-sidebar .nav-link:hover,
+.student-sidebar .nav-link.active {
+    background: #2d3b4f;
+    color: #fff;
+}
+.student-sidebar .nav-link i {
+    width: 24px;
+}
+.student-dashboard .stat-card {
+    border-radius: 16px;
+    padding: 20px;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.student-dashboard .stat-card .icon {
+    font-size: 32px;
+    opacity: 0.6;
+}
+.student-profile .avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #0d6efd;
+}
+.receipt-print {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+}

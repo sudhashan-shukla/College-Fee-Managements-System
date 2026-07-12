@@ -1,0 +1,21 @@
+{% extends "layouts/student_base.html" %}
+
+{% block student_content %}
+<h2>Apply for {{ scholarship.name }}</h2>
+<div class="card shadow">
+    <div class="card-body">
+        <p><strong>Amount:</strong> ₹{{ scholarship.amount }}</p>
+        <p><strong>Deadline:</strong> {{ scholarship.deadline.strftime('%Y-%m-%d') }}</p>
+        <p>{{ scholarship.description }}</p>
+        <hr>
+        <form method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label">Upload Documents (PDF only)</label>
+                <input type="file" name="documents" class="form-control" accept=".pdf">
+            </div>
+            <button type="submit" class="btn btn-success">Submit Application</button>
+            <a href="{{ url_for('student.scholarship') }}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

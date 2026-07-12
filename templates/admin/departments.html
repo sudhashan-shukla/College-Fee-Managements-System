@@ -1,0 +1,64 @@
+{% extends "layouts/admin_base.html" %}
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Departments</h2>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addDeptModal">
+        <i class="fas fa-plus"></i> Add Department
+    </button>
+</div>
+<div class="card shadow">
+    <div class="card-body">
+        <table class="table datatable">
+            <thead><tr><th>ID</th><th>Name</th><th>Code</th><th>Description</th><th>Actions</th></tr></thead>
+            <tbody>
+                {% for d in departments %}
+                <tr>
+                    <td>{{ d.id }}</td>
+                    <td>{{ d.name }}</td>
+                    <td><span class="badge bg-secondary">{{ d.code }}</span></td>
+                    <td>{{ d.description|truncate(50) }}</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#editDeptModal{{ d.id }}"><i class="fas fa-edit"></i></button>
+                        <form action="{{ url_for('admin.delete_department', id=d.id) }}" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-danger confirm-delete"><i class="fas fa-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                <!-- Edit Modal -->
+                <div class="modal fade" id="editDeptModal{{ d.id }}" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <form method="post" action="{{ url_for('admin.edit_department', id=d.id) }}">
+                                <div class="modal-header"><h5>Edit Department</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                                <div class="modal-body">
+                                    <div class="mb-3"><label>Name</label><input type="text" name="name" class="form-control" value="{{ d.name }}" required></div>
+                                    <div class="mb-3"><label>Code</label><input type="text" name="code" class="form-control" value="{{ d.code }}" required></div>
+                                    <div class="mb-3"><label>Description</label><textarea name="description" class="form-control">{{ d.description }}</textarea></div>
+                                </div>
+                                <div class="modal-footer"><button type="submit" class="btn btn-primary">Update</button></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<!-- Add Modal -->
+<div class="modal fade" id="addDeptModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" action="{{ url_for('admin.add_department') }}">
+                <div class="modal-header"><h5>Add Department</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <div class="mb-3"><label>Name</label><input type="text" name="name" class="form-control" required></div>
+                    <div class="mb-3"><label>Code</label><input type="text" name="code" class="form-control" required></div>
+                    <div class="mb-3"><label>Description</label><textarea name="description" class="form-control"></textarea></div>
+                </div>
+                <div class="modal-footer"><button type="submit" class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

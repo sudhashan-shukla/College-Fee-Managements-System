@@ -1,0 +1,33 @@
+{% extends "layouts/student_base.html" %}
+
+{% block student_content %}
+<h2>Payment History</h2>
+<div class="table-responsive">
+    <table class="table table-striped datatable">
+        <thead>
+            <tr>
+                <th>Fee ID</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Method</th>
+                <th>Status</th>
+                <th>Receipt</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in payments %}
+            <tr>
+                <td>#{{ p.fee_id }}</td>
+                <td>₹{{ p.amount }}</td>
+                <td>{{ p.payment_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>{{ p.method|title }}</td>
+                <td><span class="badge bg-{{ 'success' if p.status=='completed' else 'warning' }}">{{ p.status|title }}</span></td>
+                <td>
+                    <a href="{{ url_for('student.receipt', payment_id=p.id) }}" class="btn btn-sm btn-info">Receipt</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

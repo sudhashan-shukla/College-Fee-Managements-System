@@ -1,0 +1,18 @@
+{% extends "layouts/student_base.html" %}
+{% block student_content %}
+<h2>Fee Details</h2>
+<div class="card shadow">
+    <div class="card-body">
+        <p><strong>Student:</strong> {{ fee.student.full_name }}</p>
+        <p><strong>Semester:</strong> {{ fee.semester.name }}</p>
+        <p><strong>Total Amount:</strong> ₹{{ fee.total_amount }}</p>
+        <p><strong>Paid:</strong> ₹{{ fee.paid_amount }}</p>
+        <p><strong>Balance:</strong> ₹{{ fee.balance }}</p>
+        <p><strong>Due Date:</strong> {{ fee.due_date.strftime('%Y-%m-%d') }}</p>
+        <p><strong>Status:</strong> <span class="badge bg-{{ 'danger' if fee.status=='unpaid' else 'warning' if fee.status=='partial' else 'success' }}">{{ fee.status|title }}</span></p>
+        {% if fee.balance > 0 %}
+        <a href="{{ url_for('fee.pay_fee', fee_id=fee.id) }}" class="btn btn-success">Pay Now</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "layouts/student_base.html" %}
+
+{% block student_content %}
+<div class="container-fluid">
+    <h2 class="mb-4">Welcome, {{ current_user.student.full_name }}</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary shadow">
+                <div class="card-body">
+                    <h6>Total Due</h6>
+                    <h2>₹{{ fee_data.total_due|round(2) }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-success shadow">
+                <div class="card-body">
+                    <h6>Paid</h6>
+                    <h2>₹{{ fee_data.paid|round(2) }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-warning shadow">
+                <div class="card-body">
+                    <h6>Pending</h6>
+                    <h2>₹{{ fee_data.pending|round(2) }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5>Scholarships</h5>
+                    <p>You have applied for <strong>{{ scholarship_count }}</strong> scholarships.</p>
+                    <a href="{{ url_for('student.scholarship') }}" class="btn btn-primary">View & Apply</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5>Notifications</h5>
+                    <p>You have <strong>{{ notifications }}</strong> unread notifications.</p>
+                    <a href="{{ url_for('student.notifications') }}" class="btn btn-info">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

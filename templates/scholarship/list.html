@@ -1,0 +1,25 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="container py-4">
+    <h2>Available Scholarships</h2>
+    <div class="row">
+        {% for sch in scholarships %}
+        <div class="col-md-4 mb-3">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5>{{ sch.name }}</h5>
+                    <p>{{ sch.description|truncate(100) }}</p>
+                    <p><strong>Amount:</strong> ₹{{ sch.amount }}</p>
+                    <p><strong>Deadline:</strong> {{ sch.deadline.strftime('%Y-%m-%d') }}</p>
+                    {% if current_user.is_authenticated and current_user.role == 'student' %}
+                        <a href="{{ url_for('student.apply_scholarship', scholarship_id=sch.id) }}" class="btn btn-primary btn-sm">Apply</a>
+                    {% else %}
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-secondary btn-sm">Login to Apply</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

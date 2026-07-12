@@ -1,0 +1,22 @@
+{% extends "layouts/admin_base.html" %}
+{% block admin_content %}
+<h2>Reports</h2>
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5>Fee Collection Report</h5>
+                <form action="{{ url_for('report.fee_report') }}" method="get">
+                    <div class="mb-3"><label>Start Date</label><input type="date" name="start_date" class="form-control"></div>
+                    <div class="mb-3"><label>End Date</label><input type="date" name="end_date" class="form-control"></div>
+                    <div class="mb-3">
+                        <label>Format</label>
+                        <select name="type" class="form-control"><option value="pdf">PDF</option><option value="excel">Excel</option></select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Generate</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

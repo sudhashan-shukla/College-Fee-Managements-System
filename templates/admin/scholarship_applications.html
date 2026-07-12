@@ -1,0 +1,36 @@
+{% extends "layouts/admin_base.html" %}
+{% block admin_content %}
+<h2>Scholarship Applications</h2>
+<div class="card shadow">
+    <div class="card-body">
+        <table class="table datatable">
+            <thead><tr><th>Student</th><th>Scholarship</th><th>Applied On</th><th>Status</th><th>Documents</th><th>Action</th></tr></thead>
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td>{{ app.student.full_name }}</td>
+                    <td>{{ app.scholarship.name }}</td>
+                    <td>{{ app.application_date.strftime('%Y-%m-%d') }}</td>
+                    <td><span class="badge bg-{{ 'success' if app.status=='approved' else 'danger' if app.status=='rejected' else 'warning' }}">{{ app.status|title }}</span></td>
+                    <td>{% if app.documents %}<a href="{{ url_for('static', filename='uploads/scholarship_docs/'+app.documents) }}" target="_blank">View</a>{% else %}N/A{% endif %}</td>
+                    <td>
+                        {% if app.status == 'pending' %}
+                        <form method="post" action="{{ url_for('admin.review_application', id=app.id) }}" style="display:inline;">
+                            <input type="hidden" name="action" value="approve">
+                            <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                        </form>
+                        <form method="post" action="{{ url_for('admin.review_application', id=app.id) }}" style="display:inline;">
+                            <input type="hidden" name="action" value="reject">
+                            <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                        </form>
+                        {% else %}
+                        <span class="text-muted">Reviewed</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

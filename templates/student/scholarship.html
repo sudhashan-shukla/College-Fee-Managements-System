@@ -1,0 +1,31 @@
+{% extends "layouts/student_base.html" %}
+
+{% block student_content %}
+<h2>Scholarships</h2>
+<div class="row">
+    {% for sch in scholarships %}
+    <div class="col-md-4 mb-3">
+        <div class="card shadow h-100">
+            <div class="card-body">
+                <h5>{{ sch.name }}</h5>
+                <p>{{ sch.description|truncate(100) }}</p>
+                <p><strong>Amount:</strong> ₹{{ sch.amount }}</p>
+                <p><strong>Deadline:</strong> {{ sch.deadline.strftime('%Y-%m-%d') }}</p>
+                {% set applied = applications|selectattr('scholarship_id', 'equalto', sch.id)|list %}
+                {% if applied %}
+                    <span class="badge bg-{{ 'success' if applied[0].status=='approved' else 'warning' if applied[0].status=='pending' else 'danger' }}">
+                        {{ applied[0].status|title }}
+                    </span>
+                {% else %}
+                    <a href="{{ url_for('student.apply_scholarship', scholarship_id=sch.id) }}" class="btn btn-primary btn-sm">Apply</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info">No active scholarships available right now.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

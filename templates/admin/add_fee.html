@@ -1,0 +1,41 @@
+{% extends "layouts/admin_base.html" %}
+
+{% block admin_content %}
+<h2>Assign Fee</h2>
+<form method="post">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label>Student</label>
+                <select name="student_id" class="form-control" required>
+                    <option value="">Select Student</option>
+                    {% for s in students %}
+                    <option value="{{ s.id }}">{{ s.full_name }} ({{ s.user.email }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label>Semester</label>
+                <select name="semester_id" class="form-control" required>
+                    <option value="">Select Semester</option>
+                    {% for sem in semesters %}
+                    <option value="{{ sem.id }}">{{ sem.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label>Total Amount (₹)</label>
+                <input type="number" step="0.01" name="total_amount" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label>Due Date</label>
+                <input type="date" name="due_date" class="form-control" required>
+            </div>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Assign Fee</button>
+    <a href="{{ url_for('admin.fee_management') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

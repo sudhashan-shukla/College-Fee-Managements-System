@@ -1,0 +1,15 @@
+{% extends "layouts/student_base.html" %}
+{% block student_content %}
+<h2>Payment Details</h2>
+<div class="card shadow">
+    <div class="card-body">
+        <p><strong>Transaction ID:</strong> {{ payment.transaction_id or 'N/A' }}</p>
+        <p><strong>Amount:</strong> ₹{{ payment.amount }}</p>
+        <p><strong>Date:</strong> {{ payment.payment_date.strftime('%Y-%m-%d %H:%M') }}</p>
+        <p><strong>Method:</strong> {{ payment.method|title }}</p>
+        <p><strong>Status:</strong> <span class="badge bg-{{ 'success' if payment.status=='completed' else 'warning' }}">{{ payment.status|title }}</span></p>
+        <p><strong>Remarks:</strong> {{ payment.remarks or 'N/A' }}</p>
+        <a href="{{ url_for('student.receipt', payment_id=payment.id) }}" class="btn btn-primary">View Receipt</a>
+    </div>
+</div>
+{% endblock %}

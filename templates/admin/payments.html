@@ -1,0 +1,19 @@
+{% extends "layouts/admin_base.html" %}
+{% block admin_content %}
+<h2>All Payments</h2>
+<table class="table datatable">
+    <thead><tr><th>Student</th><th>Fee</th><th>Amount</th><th>Date</th><th>Method</th><th>Status</th></tr></thead>
+    <tbody>
+        {% for p in payments %}
+        <tr>
+            <td>{{ p.student.full_name }}</td>
+            <td>{{ p.fee.id }}</td>
+            <td>{{ p.amount }}</td>
+            <td>{{ p.payment_date.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ p.method }}</td>
+            <td><span class="badge bg-{{ 'success' if p.status=='completed' else 'warning' }}">{{ p.status }}</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,9 @@
+@media (max-width: 768px) {
+    .sidebar {
+        min-height: auto;
+        padding-bottom: 20px;
+    }
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+}
