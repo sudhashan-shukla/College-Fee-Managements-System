@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, send_file, request, flash, redirect, url_for
 from flask_login import login_required
-from app import db
+from extensions import db
 from models.payment import Payment
 from utils.helper import admin_required
 from utils.pdf_generator import generate_fee_report_pdf

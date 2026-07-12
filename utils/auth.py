@@ -1,5 +1,5 @@
 from flask_mail import Message
-from app import mail
+from extensions import mail
 from flask import url_for
 
 def send_reset_email(user):
