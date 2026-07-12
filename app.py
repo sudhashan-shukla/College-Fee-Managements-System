@@ -55,6 +55,9 @@ def create_app(config_class=Config):
 
     return app
 
-if __name__ == '__main__':
-    app = create_app()
+# Create the Flask app for Vercel
+app = create_app()
+
+# Run locally
+if __name__ == "__main__":
     app.run(debug=True)
